@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Represents a user's profile information.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The user's unique ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "score": {
+          "type": "number",
+          "description": "The user's score in the app."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the user was created."
+        }
+      },
+      "required": [
+        "uid",
+        "score",
+        "createdAt"
+      ]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Represents an educational article.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the article."
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "A short summary of the article."
+        },
+        "longDescription": {
+          "type": "string",
+          "description": "The full content of the article."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL for the article's header image."
+        }
+      },
+      "required": [
+        "title",
+        "shortDescription",
+        "longDescription",
+        "imageUrl"
+      ]
+    },
+    "Issue": {
+      "title": "Issue Report",
+      "description": "Represents a user-submitted issue report.",
+      "type": "object",
+      "properties": {
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the uploaded photo of the issue."
+        },
+        "location": {
+          "type": "object",
+          "description": "GeoPoint of where the issue was reported.",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          }
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the issue was reported."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who reported the issue."
+        }
+      },
+      "required": [
+        "imageUrl",
+        "location",
+        "timestamp",
+        "userId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores user profile and score for the leaderboard."
+    },
+    "/articles/{articleId}": {
+      "schema": {
+        "$ref": "#/entities/Article"
+      },
+      "description": "Stores educational articles."
+    },
+    "/issues/{issueId}": {
+      "schema": {
+        "$ref": "#/entities/Issue"
+      },
+      "description": "Stores user-submitted issue reports."
+    }
+  }
+}
